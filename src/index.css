@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Yjs Collaborative Editor Styles (Optional Alternative to Inline Styles) */
+
+/* 
+  Note: The component already injects these styles dynamically.
+  You only need to add this to your global.css if you want to:
+  1. Have the styles available before the component mounts
+  2. Override the default styles
+  3. Prefer all styles in one place
+  
+  If using this global CSS, you can remove the masterStyle injection 
+  from the component and only keep the CSS variables injection.
+*/
+
+/* Remote user selection background */
+[class*='yRemoteSelection-'] {
+  background-color: color-mix(in srgb, var(--yjs-color) 33%, transparent);
+}
+
+/* Remote user selection border (cursor head) */
+[class*='yRemoteSelectionHead-'] {
+  position: relative !important;
+  border-left: 2px solid var(--yjs-color) !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  width: 2px !important;
+}
+
+/* Remote user name label - compact and positioned above cursor (default) */
+[class*='yRemoteSelectionHead-']::after {
+  content: var(--yjs-name);
+  position: absolute;
+  top: -18px;
+  left: 0;
+  background-color: var(--yjs-color);
+  color: white;
+  padding: 0px 4px;
+  font-size: 2px;
+  line-height: 14px;
+  border-radius: 2px;
+  white-space: nowrap;
+  font-weight: 500;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Label positioned below cursor when near top edge */
+[class*='yRemoteSelectionHead-'][data-label-position='below']::after {
+  top: auto;
+  bottom: -18px;
+}
+
+/* Optional: Add smooth transitions */
+[class*='yRemoteSelection-'],
+[class*='yRemoteSelectionHead-'] {
+  transition: all 0.15s ease-in-out;
+}
